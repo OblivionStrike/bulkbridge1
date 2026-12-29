@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-navy: #102b46;
+  --color-navy-2: #183b5b;
+  --color-teal: #168c83;
+  --color-teal-soft: #ddf2ef;
+  --color-canvas: #f7f9fb;
+  --color-ink: #202b36;
+  --color-slate: #687786;
+  --color-line: #e4eaf0;
+  --color-success: #198754;
+  --color-warning: #e6a23c;
+  --color-danger: #d9534f;
+
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --shadow-card: 0 1px 2px rgb(16 43 70 / 0.04), 0 1px 3px rgb(16 43 70 / 0.03);
+  --shadow-raised: 0 4px 16px rgb(16 43 70 / 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    @apply bg-canvas font-sans text-sm leading-normal text-ink antialiased;
+  }
+  h1, h2, h3 {
+    @apply text-navy tracking-tight leading-tight;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button, a, input, select {
+    @apply outline-none;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :is(button, a, [tabindex]):focus-visible {
+    @apply ring-2 ring-teal ring-offset-2;
+  }
+  dialog::backdrop {
+    background: rgb(16 43 70 / 0.5);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-line bg-white shadow-card;
+  }
+  .field {
+    @apply h-11 w-full rounded-[7px] border border-line bg-white px-3 text-sm text-ink transition-colors
+      placeholder:text-slate/80 hover:border-slate/40 focus:border-teal focus:ring-3 focus:ring-teal/15;
+  }
+  .page-enter {
+    animation: page-enter 0.22s ease-out;
+  }
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
